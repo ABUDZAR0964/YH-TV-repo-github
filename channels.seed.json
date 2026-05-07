@@ -1,0 +1,141 @@
+[
+  {
+    "id": "rtv",
+    "name": "RTV",
+    "key": "RTV",
+    "category": "Entertainment",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h10/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h10/02.m3u8" },
+      { "label": "Server 3", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h10/01.m3u8" }
+    ]
+  },
+  {
+    "id": "trans7",
+    "name": "TRANS7",
+    "key": "TRANS7",
+    "category": "Entertainment",
+    "servers": [
+      { "label": "Server 1", "url": "https://video.detik.com/trans7/smil:trans7.smil/playlist.m3u8" },
+      { "label": "Server 2", "url": "https://video.detik.com/trans7/smil:trans7.smil/chunklist_w286481765_b744100_sleng.m3u8" }
+    ]
+  },
+  {
+    "id": "trans-tv",
+    "name": "TRANS TV",
+    "key": "TRANS TV",
+    "category": "Entertainment",
+    "servers": [
+      { "label": "Server 1", "url": "https://video.detik.com/transtv/smil:transtv.smil/playlist.m3u8" }
+    ]
+  },
+  {
+    "id": "tv-one",
+    "name": "TV ONE",
+    "key": "TV ONE",
+    "category": "News",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h40/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h40/02.m3u8" },
+      { "label": "Server 3", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h40/01.m3u8" }
+    ]
+  },
+  {
+    "id": "kompas-tv",
+    "name": "KOMPAS TV",
+    "key": "KOMPAS TV",
+    "category": "News",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/s/s104/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/s/s104/02.m3u8" },
+      { "label": "Server 3", "url": "https://op-group1-swiftservehd-1.dens.tv/s/s104/01.m3u8" }
+    ]
+  },
+  {
+    "id": "mdtv",
+    "name": "MDTV",
+    "key": "MDTV",
+    "category": "Entertainment",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h223/index.m3u8?app_type=web&userid=lite&chname=MDTV" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h223/02.m3u8" }
+    ]
+  },
+  {
+    "id": "tvri-nasional",
+    "name": "TVRI Nasional",
+    "key": "TVRI NASIONAL",
+    "category": "News",
+    "servers": [
+      { "label": "Server 1", "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8" },
+      { "label": "Server 2", "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional-avc1_250000=10000-mp4a_64000_eng=20003.m3u8" },
+      { "label": "Server 3", "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional-avc1_2500000=10004-mp4a_96000_eng=20000.m3u8" },
+      { "label": "Server 4", "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional-avc1_900000=10002-mp4a_96000_eng=20000.m3u8" },
+      { "label": "Server 5", "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional-avc1_1500000=10003-mp4a_96000_eng=20000.m3u8" }
+    ]
+  },
+  {
+    "id": "tvri-world",
+    "name": "TVRI World",
+    "key": "TVRI WORLD",
+    "category": "International",
+    "servers": [
+      { "label": "Server 1", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8" },
+      { "label": "Server 2", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld-avc1_250000=10000-mp4a_64000=20001.m3u8" },
+      { "label": "Server 3", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld-avc1_2500000=10004-mp4a_96000=20002.m3u8" },
+      { "label": "Server 4", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld-avc1_900000=10002-mp4a_96000=20002.m3u8" },
+      { "label": "Server 5", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld-avc1_1500000=10003-mp4a_96000=20002.m3u8" },
+      { "label": "Server 6", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld-avc1_500000=10001-mp4a_64000=20001.m3u8" }
+    ]
+  },
+  {
+    "id": "metro-tv",
+    "name": "METRO TV",
+    "key": "METRO TV",
+    "category": "News",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h12/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h12/02.m3u8" },
+      { "label": "Server 3", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h12/01.m3u8" }
+    ]
+  },
+  {
+    "id": "btv",
+    "name": "BTV",
+    "key": "BTV",
+    "category": "News",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h129/S4/mnf.m3u8" }
+    ]
+  },
+  {
+    "id": "sctv",
+    "name": "SCTV",
+    "key": "SCTV",
+    "category": "Entertainment",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h217/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h217/02.m3u8" }
+    ]
+  },
+  {
+    "id": "mdji",
+    "name": "MDJI",
+    "key": "MDJI",
+    "category": "Sports",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h207/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h207/02.m3u8" }
+    ]
+  },
+  {
+    "id": "indosiar",
+    "name": "INDOSIAR",
+    "key": "INDOSIAR",
+    "category": "Entertainment",
+    "servers": [
+      { "label": "Server 1", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h235/index.m3u8" },
+      { "label": "Server 2", "url": "https://op-group1-swiftservehd-1.dens.tv/h/h235/02.m3u8" }
+    ]
+  }
+]

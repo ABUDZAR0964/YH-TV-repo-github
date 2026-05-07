@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HM TV Secure</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-grid"></div>
+
+  <main id="authScreen" class="auth-screen">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-brand">
+        <div class="logo-mark">HM</div>
+        <div>
+          <p class="eyebrow">Secure Stream App</p>
+          <h1 id="loginTitle">HM TV Secure</h1>
+        </div>
+      </div>
+
+      <p class="login-copy">
+        Login memakai backend, password hash, cookie httpOnly, rate limit, CSRF, dan daftar channel hanya dibuka setelah masuk.
+      </p>
+
+      <form id="loginForm" class="form-stack" autocomplete="on">
+        <label class="field">
+          <span>Username</span>
+          <input id="usernameInput" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" placeholder="contoh: admin" />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" required minlength="10" placeholder="password admin" />
+        </label>
+
+        <button id="loginBtn" class="btn primary full" type="submit">Masuk Aman</button>
+        <p id="loginMessage" class="form-message" role="alert"></p>
+      </form>
+
+      <div class="secure-list">
+        <span>Server-side auth</span>
+        <span>CSRF guard</span>
+        <span>Anti brute-force</span>
+      </div>
+    </section>
+  </main>
+
+  <main id="appShell" class="app hidden">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-mark">HM</div>
+        <div>
+          <p class="eyebrow">Unlimited Stream</p>
+          <h1>HM TV Secure</h1>
+          <p class="subtitle">Live TV player dengan login aman, favorit, server fallback, dan playlist custom.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="user-pill">
+          <span id="userRole">User</span>
+          <strong id="usernameLabel">-</strong>
+          <small id="premiumLabel">Premium: -</small>
+        </div>
+        <button id="adminBtn" class="btn ghost hidden" type="button">Admin</button>
+        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="player-sticky">
+      <div class="player-card">
+        <div class="video-box">
+          <video id="videoPlayer" controls playsinline muted preload="metadata"></video>
+
+          <div id="playerShade" class="player-shade">
+            <div class="play-icon">▶</div>
+            <p>Pilih channel untuk mulai menonton</p>
+          </div>
+
+          <div class="video-overlay">
+            <div class="now-playing">
+              <small>Sedang ditonton</small>
+              <strong id="currentChannel">Belum ada channel</strong>
+            </div>
+            <div class="status" id="statusText">Siap memutar</div>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="server-list" id="serverList"></div>
+
+          <div class="actions">
+            <button class="action-btn" id="reloadBtn" type="button">Reload</button>
+            <button class="action-btn" id="muteBtn" type="button">Unmute</button>
+            <button class="action-btn" id="pipBtn" type="button">PiP</button>
+            <button class="action-btn" id="fullscreenBtn" type="button">Fullscreen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-row">
+      <article class="mini-stat">
+        <span>Total Channel</span>
+        <strong id="totalChannels">0</strong>
+      </article>
+      <article class="mini-stat">
+        <span>Favorit</span>
+        <strong id="favoriteCount">0</strong>
+      </article>
+      <article class="mini-stat">
+        <span>Server Aktif</span>
+        <strong id="activeServerText">-</strong>
+      </article>
+      <article class="mini-stat secure">
+        <span>Masa Premium</span>
+        <strong id="premiumStatLabel">-</strong>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Cari channel TV..." autocomplete="off" />
+      </label>
+
+      <div class="toolbar-actions">
+        <button id="addStreamBtn" class="btn accent hidden" type="button">Tambah Stream</button>
+        <div class="channel-count"><b id="channelCount">0</b> tampil</div>
+      </div>
+    </section>
+
+    <div id="premiumNotice" class="note hidden">
+      Premium kamu belum aktif atau sudah habis. Hubungi admin untuk mengatur tanggal, jam, dan tahun premium agar bisa menonton.
+    </div>
+
+    <section id="filterTabs" class="filter-tabs" aria-label="Filter channel"></section>
+
+    <section class="grid-container" id="channelList"></section>
+    <div class="empty-state" id="emptyState">Channel tidak ditemukan.</div>
+
+    <div class="note">
+      Gunakan hanya stream yang kamu punya izin aksesnya. Login melindungi halaman dan daftar channel, tetapi browser tetap perlu menerima URL stream agar video bisa diputar.
+    </div>
+  </main>
+
+  <dialog id="streamModal" class="modal">
+    <form id="addStreamForm" class="modal-card" method="dialog">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Playlist Custom</p>
+          <h2>Tambah Stream</h2>
+        </div>
+        <button class="icon-btn" data-close-modal type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <label class="field">
+        <span>Nama Channel</span>
+        <input id="streamNameInput" type="text" required minlength="2" maxlength="60" placeholder="Contoh: Channel Lokal" />
+      </label>
+
+      <label class="field">
+        <span>Kategori</span>
+        <input id="streamCategoryInput" type="text" maxlength="32" placeholder="Custom" />
+      </label>
+
+      <label class="field">
+        <span>URL HLS .m3u8 HTTPS</span>
+        <input id="streamUrlInput" type="url" required placeholder="https://contoh.com/live/playlist.m3u8" />
+      </label>
+
+      <div class="modal-actions">
+        <button class="btn ghost" data-close-modal type="button">Batal</button>
+        <button class="btn primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="adminModal" class="modal">
+    <section class="modal-card wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Admin Panel</p>
+          <h2>Kelola User</h2>
+        </div>
+        <button class="icon-btn" data-close-modal type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <form id="createUserForm" class="admin-form">
+        <label class="field">
+          <span>Username Baru</span>
+          <input id="newUsernameInput" type="text" minlength="3" maxlength="32" required placeholder="operator1" />
+        </label>
+
+        <label class="field">
+          <span>Password Baru</span>
+          <input id="newPasswordInput" type="password" minlength="10" required placeholder="Minimal 10 karakter" />
+        </label>
+
+        <label class="field">
+          <span>Role</span>
+          <select id="newRoleInput">
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Premium Sampai</span>
+          <input id="newPremiumUntilInput" type="datetime-local" />
+        </label>
+
+        <button class="btn primary" type="submit">Tambah User</button>
+      </form>
+
+      <div class="user-table" id="userTable"></div>
+    </section>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/hls.js/hls.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
